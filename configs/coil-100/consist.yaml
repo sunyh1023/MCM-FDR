@@ -1,0 +1,47 @@
+# general setting.
+views: 3 # 3
+seed: 3407
+wandb: false
+experiment_name: "coil100_multi"#
+verbose: false
+note: 'mining consistency'
+project_name: ''
+runtimes: 1
+backbone:
+  type: 'cnn'
+  init_method: 'xavier'
+dataset:
+  name: 'coil-100'
+  root: '/media/lh/sundata/oym/MyData/'  # 换服务器记得改'MyData'
+  class_num: 100
+train:
+  epochs: 200
+  # 64, 128, 512, 1024
+  devices: [2, 3]                  # 记得改
+  batch_size: 512
+  optim: "adamw"
+  num_workers: 8
+  lr: 0.0005
+  evaluate: 1
+  use_ddp: True
+  scheduler: 'consine'
+  samples_num: 8
+  resume: false
+  masked_ratio: 0.7
+  mask_patch_size: 4
+
+consistency:
+  continous: True
+  c_dim: 10
+  in_channel: 3
+  ch_mult: [1, 2, 4, 8]
+  block_size: 8
+  basic_hidden_dim: 16 # 32
+  latent_ch: 8
+  num_res_blocks: 3
+  kld_weight: 1.0
+  alpha: 1.0
+  
+valid_augmentation:
+  crop_size: 64
+
